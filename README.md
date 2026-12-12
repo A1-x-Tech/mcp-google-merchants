@@ -286,7 +286,7 @@ Say "connect Google Merchant Center" and the assistant runs the flow with you:
 3. `start_login` returns a Google consent link. Open it **on this machine** and approve; the code comes back to a one-shot listener on `127.0.0.1` (PKCE), never through the chat.
 4. `finish_login` exchanges the code, saves the tokens to `~/.config/mcp-google-merchants/credentials.json` (mode 0600) and verifies them with a real Merchant API call — so a project that is not registered with Merchant Center yet is caught right there.
 
-The tokens are re-read on every call, so the connection works immediately — no restart of the AI app. `auth_status` shows what is connected, `logout` revokes and deletes it. The Cloud-project registration below is still required: it is a Merchant Center step, not an OAuth one.
+The tokens are re-read on every call, so the connection works immediately — no restart of the AI app. `auth_status` shows what is connected, `logout` deletes it locally. The Cloud-project registration below is still required: it is a Merchant Center step, not an OAuth one.
 
 ### Environment variables (CI, unattended installs)
 
